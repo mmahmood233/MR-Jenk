@@ -1,0 +1,93 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Shopping Cart</h1>
+
+  <div *ngIf="cart && cart.items.length === 0" class="text-center py-12">
+    <p class="text-gray-600 mb-4">Your cart is empty</p>
+    <a routerLink="/products" class="btn-primary">Continue Shopping</a>
+  </div>
+
+  <div *ngIf="cart && cart.items.length > 0" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div class="lg:col-span-2">
+      <div class="space-y-4">
+        <div *ngFor="let item of cart.items" class="card flex gap-4">
+          <div class="w-24 h-24 bg-gray-200 rounded-lg overflow-hidden flex-shrink-0">
+            <img *ngIf="item.product.imageUrl" [src]="item.product.imageUrl" [alt]="item.product.name" 
+                 class="w-full h-full object-cover">
+            <div *ngIf="!item.product.imageUrl" class="flex items-center justify-center h-full bg-gray-300">
+              <span class="text-gray-500 text-xs">No Image</span>
+            </div>
+          </div>
+
+          <div class="flex-1">
+            <h3 class="text-lg font-semibold text-gray-900 mb-1">{{ item.product.name }}</h3>
+            <p class="text-gray-600 text-sm mb-2">{{ item.product.category }}</p>
+            <p class="text-xl font-bold text-primary-600">${{ item.product.price }}</p>
+          </div>
+
+          <div class="flex flex-col items-end justify-between">
+            <button (click)="removeItem(item)" class="text-red-600 hover:text-red-800">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+              </svg>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button (click)="updateQuantity(item, item.quantity - 1)" class="btn-secondary px-2 py-1 text-sm">-</button>
+              <input type="number" [value]="item.quantity" 
+                     (change)="updateQuantity(item, $any($event.target).value)"
+                     min="1" [max]="item.product.stockQuantity"
+                     class="w-16 text-center border border-gray-300 rounded px-2 py-1">
+              <button (click)="updateQuantity(item, item.quantity + 1)" class="btn-secondary px-2 py-1 text-sm">+</button>
+            </div>
+
+            <p class="text-lg font-semibold text-gray-900">
+              ${{ (item.product.price * item.quantity).toFixed(2) }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-1">
+      <div class="card sticky top-4">
+        <h2 class="text-xl font-bold text-gray-900 mb-4">Order Summary</h2>
+        
+        <div class="space-y-2 mb-4 pb-4 border-b border-gray-200">
+          <div class="flex justify-between">
+            <span class="text-gray-600">Items ({{ cart.totalItems }})</span>
+            <span class="font-medium">${{ cart.totalAmount.toFixed(2) }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Shipping</span>
+            <span class="font-medium">Free</span>
+          </div>
+        </div>
+
+        <div class="flex justify-between mb-6">
+          <span class="text-lg font-bold">Total</span>
+          <span class="text-2xl font-bold text-primary-600">${{ cart.totalAmount.toFixed(2) }}</span>
+        </div>
+
+        <div class="mb-4">
+          <label class="label">Shipping Address</label>
+          <textarea [(ngModel)]="shippingAddress" rows="3" 
+                    placeholder="Enter your shipping address..."
+                    class="input-field"></textarea>
+        </div>
+
+        <div class="mb-6">
+          <label class="label">Payment Method</label>
+          <select [(ngModel)]="paymentMethod" class="input-field">
+            <option *ngFor="let method of paymentMethods" [value]="method">{{ method }}</option>
+          </select>
+        </div>
+
+        <button (click)="checkout()" 
+                [disabled]="submitting || !shippingAddress"
+                class="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed">
+          {{ submitting ? 'Processing...' : 'Proceed to Checkout' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
