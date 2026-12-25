@@ -62,7 +62,7 @@ MR-Jenk/
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/mmahmood233/MR-Jenk.git
 cd MR-Jenk
 ```
 
@@ -72,7 +72,7 @@ cd MR-Jenk
 docker-compose up -d jenkins
 ```
 
-Access Jenkins at `http://localhost:8080`
+Access Jenkins at `http://localhost:8080/jenkins`
 
 ### 3. Build All Services
 
@@ -102,7 +102,7 @@ docker-compose up -d
 - **Product Service**: http://localhost:8082
 - **Order Service**: http://localhost:8083
 - **Inventory Service**: http://localhost:8084
-- **Jenkins**: http://localhost:8080
+- **Jenkins**: http://localhost:8080/jenkins
 
 ## CI/CD Pipeline
 
@@ -111,7 +111,7 @@ The Jenkins pipeline includes the following stages:
 1. **Checkout** - Fetch latest code from Git
 2. **Build** - Compile all microservices
 3. **Test** - Run automated tests (JUnit, Jasmine/Karma)
-4. **Code Quality** - Static code analysis
+4. **Code Quality** - `mvn verify` on every service
 5. **Package** - Create Docker images
 6. **Deploy** - Deploy to target environment
 7. **Rollback** - Automatic rollback on failure
@@ -167,18 +167,6 @@ Build notifications are sent via:
 - Email (configure SMTP in Jenkins)
 - Slack (configure webhook URL)
 
-## Clean Code Principles Applied
-
-This project follows professional coding standards:
-
-- **Single Responsibility Principle** - Each class has one job
-- **Thin Controllers** - Controllers only handle HTTP
-- **Clear Naming** - Self-documenting code
-- **Defensive Programming** - Input validation and error handling
-- **Separation of Concerns** - DTOs, Entities, and Services are separated
-- **Transaction Management** - Clear transaction boundaries
-- **Comprehensive Logging** - Meaningful logs for debugging
-
 ## Security
 
 - Credentials managed via Jenkins secrets
@@ -189,21 +177,8 @@ This project follows professional coding standards:
 ## Bonus Features
 
 - **Parameterized Builds** - Choose deployment environment
-- **Distributed Builds** - Parallel execution on multiple agents
 - **Build Artifacts** - Stored for rollback capability
 - **Test Reports** - Comprehensive test result visualization
-
-## Contributing
-
-1. Create a feature branch
-2. Make changes following clean code principles
-3. Write tests for new functionality
-4. Push and create a pull request
-5. Jenkins will automatically run the pipeline
-
-## License
-
-MIT License
 
 ## Author
 
